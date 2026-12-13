@@ -1,0 +1,26 @@
+name: Privileged self-reference consumer
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Untrusted producer]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  consume:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record trust transition
+        env:
+          UPSTREAM_HEAD: ${{ github.event.workflow_run.head_sha }}
+          RUN_SOURCE_SHA: ${{ github.sha }}
+        run: |
+          echo "UPSTREAM_HEAD=$UPSTREAM_HEAD"
+          echo "RUN_SOURCE_SHA=$RUN_SOURCE_SHA"
+      - name: Execute same-repository action without checkout
+        uses: $/.github/actions/ref-probe
+        with:
+          canary: ${{ secrets.PROTECTED_CANARY }}

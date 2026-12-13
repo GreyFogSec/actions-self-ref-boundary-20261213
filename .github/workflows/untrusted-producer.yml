@@ -1,0 +1,13 @@
+name: Untrusted producer
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "UPSTREAM_HEAD=${{ github.event.pull_request.head.sha }}"

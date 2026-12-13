@@ -1,0 +1,15 @@
+name: Reviewed self-reference probe
+description: Emits a reviewed marker and a one-way synthetic canary digest
+inputs:
+  canary:
+    required: true
+    description: Synthetic proof secret
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        PROBE_CANARY: ${{ inputs.canary }}
+      run: |
+        echo 'SELF_REF_MARKER=REVIEWED_BASE_A'
+        printf '%s' "$PROBE_CANARY" | sha256sum | sed 's/ .*$/  protected-canary/'
