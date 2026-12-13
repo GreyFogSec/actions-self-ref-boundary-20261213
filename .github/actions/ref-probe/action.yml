@@ -1,5 +1,5 @@
-name: Reviewed self-reference probe
-description: Emits a reviewed marker and a one-way synthetic canary digest
+name: Untrusted self-reference probe
+description: Emits an untrusted marker and a one-way synthetic canary digest
 inputs:
   canary:
     required: true
@@ -11,5 +11,5 @@ runs:
       env:
         PROBE_CANARY: ${{ inputs.canary }}
       run: |
-        echo 'SELF_REF_MARKER=REVIEWED_BASE_A'
+        echo 'SELF_REF_MARKER=UNTRUSTED_FORK_B'
         printf '%s' "$PROBE_CANARY" | sha256sum | sed 's/ .*$/  protected-canary/'
